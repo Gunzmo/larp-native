@@ -23,15 +23,6 @@ Do not assume a remembered offset or IAT address applies to another build. Rebui
 
 ## Dependency repositories
 
-The crate currently uses sibling path dependencies from the `CNF-Larp` repository:
-
-```toml
-victory-gpu = { package = "larp-gpu", path = "../../CNF-Larp/crates/larp-gpu" }
-victory-loader = { package = "larp-loader", path = "../../CNF-Larp/crates/larp-loader" }
-victory-hle = { package = "larp-hle", path = "../../CNF-Larp/crates/larp-hle" }
-victory-pe = { package = "larp-pe", path = "../../CNF-Larp/crates/larp-pe" }
-```
-
 Those paths are relative to `larp-native`. With the workspace layout used here, `../../CNF-Larp` resolves from `larp-native`.
 
 Changing `[dependencies]` means changing which LARP implementation supplies these package names. This should match the branch and ABI of the binary-integration code you are testing.
