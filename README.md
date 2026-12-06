@@ -23,7 +23,7 @@ Do not assume a remembered offset or IAT address applies to another build. Rebui
 
 ## Dependency repositories
 
-Those paths are relative to `larp-native`. With the workspace layout used here, `../../CNF-Larp` resolves from `larp-native`.
+Those paths are relative to `larp-native`. With the workspace layout used here, `../../larp-amd` resolves from `larp-native`.
 
 Changing `[dependencies]` means changing which LARP implementation supplies these package names. This should match the branch and ABI of the binary-integration code you are testing.
 
