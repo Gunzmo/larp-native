@@ -1,0 +1,36 @@
+[package]
+name = "larp-native"
+description = "Build-identified IAT hook and GPU/CPU resource classification for victory"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+victory-gpu = { package = "larp-gpu", path = "../../CNF-Larp/crates/larp-gpu" }
+victory-loader = { package = "larp-loader", path = "../../CNF-Larp/crates/larp-loader" }
+victory-hle = { package = "larp-hle", path = "../../CNF-Larp/crates/larp-hle" }
+victory-pe = { package = "larp-pe", path = "../../CNF-Larp/crates/larp-pe" }
+tracing = "0.1.44"
+serde = { version = "1.0.229", features = ["derive"], optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }
+
+[features]
+default = []
+manifest = ["serde"]
+
+[lints]
+rust = { unsafe_op_in_unsafe_fn = "deny", unused_must_use = "deny" }
+clippy = { all = "warn", type_complexity = "allow", needless_range_loop = "allow", chunks_exact_to_as_chunks = "allow", sliced_string_as_bytes = "allow", collapsible_match = "allow", manual_clamp = "allow", implicit_saturating_sub = "allow", min_max = "allow", undocumented_unsafe_blocks = "allow" }
