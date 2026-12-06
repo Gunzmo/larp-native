@@ -11,10 +11,10 @@ publish = false
 crate-type = ["rlib", "cdylib"]
 
 [dependencies]
-victory-gpu = { package = "larp-gpu", path = "../../CNF-Larp/crates/larp-gpu" }
-victory-loader = { package = "larp-loader", path = "../../CNF-Larp/crates/larp-loader" }
-victory-hle = { package = "larp-hle", path = "../../CNF-Larp/crates/larp-hle" }
-victory-pe = { package = "larp-pe", path = "../../CNF-Larp/crates/larp-pe" }
+victory-gpu = { package = "larp-gpu", path = "../../larp-amd/crates/larp-gpu" }
+victory-loader = { package = "larp-loader", path = "../../larp-amd/crates/larp-loader" }
+victory-hle = { package = "larp-hle", path = "../../larp-amd/crates/larp-hle" }
+victory-pe = { package = "larp-pe", path = "../../larp-amd/crates/larp-pe" }
 tracing = "0.1.44"
 serde = { version = "1.0.229", features = ["derive"], optional = true }
 
